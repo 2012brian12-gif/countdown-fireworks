@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>倒數煙火</title>
+<style>
+  body { text-align:center; font-family:sans-serif; background: #000; color:#fff; }
+  #timer { font-size: 50px; margin-top: 50px; }
+  canvas { display:block; margin:0 auto; background:transparent; }
+</style>
+</head>
+<body>
+
+<h1>倒數計時</h1>
+<div id="timer">10</div>
+<canvas id="fireworksCanvas"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/fireworks-js/dist/fireworks.js"></script>
+<script>
+let countdown = 10; // 倒數秒數
+const timerEl = document.getElementById('timer');
+
+const canvas = document.getElementById('fireworksCanvas');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const fw = new Fireworks.default(canvas, { 
+  rocketsPoint: { min: 50, max: 50 }, 
+  trace: 3, 
+  explosion: 5, 
+  intensity: 30 
+});
+
+const interval = setInterval(() => {
+  timerEl.textContent = countdown;
+  countdown--;
+  if(countdown < 0){
+    clearInterval(interval);
+    timerEl.style.display = 'none';
+    fw.start(); // 倒數完開始放煙火
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
